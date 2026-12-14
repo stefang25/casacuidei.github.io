@@ -974,3 +974,92 @@ h3 {
 .info-card:nth-child(3n+2) .number { background: var(--peach); }
 .checkbox-label input { accent-color: var(--brand-teal); }
 .button.primary:hover, .contact-form button:hover { background: var(--brand-deep); }
+
+/* CCI motion system — progressive enhancement; no external dependencies. */
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+}
+.cci-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--brand-teal) 0%, var(--peach) 65%, var(--accent) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.visual-stat strong, .metric-card strong {
+  font-variant-numeric: tabular-nums;
+}
+.cci-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cci-enter {
+    from { opacity: .15; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes cci-hero-shape {
+    from { opacity: .35; scale: .86; }
+    to { opacity: 1; scale: 1; }
+  }
+  .hero > div:first-child > :is(.eyebrow, h1, .hero-text, .hero-actions),
+  .page-title > :is(.section-kicker, h1, p),
+  .thanks-card {
+    animation: cci-enter .72s var(--motion-ease) backwards;
+  }
+  .hero > div:first-child > h1, .page-title > h1 { animation-delay: 80ms; }
+  .hero > div:first-child > .hero-text, .page-title > p:last-child { animation-delay: 155ms; }
+  .hero > div:first-child > .hero-actions { animation-delay: 220ms; }
+  .hero-visual { animation: cci-enter .85s var(--motion-ease) 125ms backwards; }
+  .hero-visual::before, .hero-visual::after {
+    animation: cci-hero-shape 1s var(--motion-ease) 180ms backwards;
+    transition: transform 650ms var(--motion-ease);
+  }
+  .hero-visual::before { transform: translate(var(--cci-x, 0px), var(--cci-y, 0px)); }
+  .hero-visual::after { transform: translate(var(--cci-x2, 0px), var(--cci-y2, 0px)); }
+  .visual-copy { animation: cci-enter .75s var(--motion-ease) 220ms backwards; }
+  .visual-stat { animation: cci-enter .65s var(--motion-ease) 270ms backwards; }
+  .visual-stat:nth-child(2) { animation-delay: 340ms; }
+  .visual-stat:nth-child(3) { animation-delay: 410ms; }
+  [data-cci-reveal="visible"] {
+    animation: cci-enter .68s var(--motion-ease) var(--cci-delay, 0ms) backwards;
+  }
+  [data-cci-reveal="visible"]:focus-within,
+  .hero-actions:focus-within, .thanks-card:focus-within {
+    animation: none;
+  }
+  .site-header { transition: box-shadow 220ms ease; }
+  .site-header.cci-scrolled { box-shadow: 0 5px 25px rgba(46, 70, 68, .07); }
+  .button:active, .contact-form button:active { transform: translateY(0) scale(.98); }
+  .button, .contact-form button { transition-duration: 220ms; }
+  @media (hover: hover) and (pointer: fine) {
+    .info-card, .person-card, .metric-card {
+      transition: transform 280ms var(--motion-ease), box-shadow 280ms ease, border-color 280ms ease;
+    }
+    .info-card:hover, .person-card:hover, .metric-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--brand-teal);
+      box-shadow: 0 14px 32px rgba(46, 70, 68, .09);
+    }
+    .info-card .number { transition: transform 300ms var(--motion-ease); }
+    .info-card:hover .number { transform: scale(1.09) rotate(-5deg); }
+    .brand-logo { transition: transform 300ms var(--motion-ease); }
+    .brand:hover .brand-logo { transform: translateY(-2px); }
+    .button.ghost:hover { background: rgba(70, 123, 121, .08); border-color: var(--brand-teal); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cci-scroll-progress { display: none; }
+  *, *::before, *::after { animation: none !important; }
+  .button:hover, .contact-form button:hover, .nav-links .donate-nav:hover { transform: none; }
+}
