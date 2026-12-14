@@ -75,9 +75,7 @@ body{line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}.shell{w
 #policy .national-stat .stat-gap{font-size:13px;line-height:1.4}
 #policy .national-stat .stat-target{font-size:13px}
 #policy .national-stat details{font-size:13px;line-height:1.55}
-#policy .national-stat details summary,#policy .policy-method summary{font-weight:750;cursor:pointer}
-#policy .policy-method{margin-top:15px;font-size:14px;color:#355d53}
-#policy .policy-method p{margin:10px 0 0}
+#policy .national-stat details summary{font-weight:750;cursor:pointer}
 #policy .national-library .chip{font-size:13px;padding:9px 12px;white-space:normal;text-align:left}
 #policy .national-result{font-size:14px}
 #policy .national-toolbar label,#policy .trend-label{font-size:14px}
@@ -104,7 +102,7 @@ body{line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}.shell{w
  <div class="chips" id="national-chips" aria-label="Categorii de indicatori"></div><p class="national-result" id="national-result" aria-live="polite"></p><div id="national-cards" class="national-cards"></div><button class="outline national-more" id="national-more" hidden>Vezi mai multe statistici</button></div>
  <div class="card wide national-trends"><div class="card-head"><div><div class="section-kicker">02 / evoluție</div><h3>Cum s-au schimbat lucrurile?</h3><p class="sub">Alege un grafic și apasă pe puncte pentru valorile exacte.</p></div></div><label class="trend-label">Serie istorică <select id="national-trend" aria-label="Serie istorică"></select></label><div id="trend-chart"></div></div>
  <article class="card policy-local wide"><div class="card-head"><div><div class="section-kicker">03 / Consultări Casa cu Idei</div><h3>De la vocea elevilor la policy.</h3><p class="sub" id="policy-local-note">Interese declarate în formularul de feedback CCI — nu date naționale.</p></div><span class="mini-tag" id="policy-sample">Consultare</span></div><div><h3>Temele care îi interesează pe elevi</h3><div id="policy-topics"></div><p class="sub">Răspuns multiplu; aceste rezultate indică interesul declarat de participanți, nu neapărat prioritățile întregii populații școlare.</p></div></article>
- <article class="card wide"><div class="card-head"><div><div class="section-kicker">04 / transparență</div><h3>De unde vin datele?</h3><p class="sub">Sursele principale ale Observatorului. Pentru fiecare cifră există un link către documentul sau setul de date folosit.</p></div></div><div class="source-list" id="national-sources"></div><details class="policy-method"><summary>Cum citim corect cifrele?</summary><p>Indicatorii pot avea ani și populații diferite. Mediile UE, OCDE și ale studiilor ICCS/ICILS nu sunt același lucru. Abandonul anual diferă de părăsirea timpurie. Nașterile la mame minore nu reprezintă mame distincte. Datele naționale nu provin din formularul CCI și nu se actualizează automat.</p></details></article>
+ <article class="card wide"><div class="card-head"><div><div class="section-kicker">04 / transparență</div><h3>De unde vin datele?</h3><p class="sub">Sursele principale ale Observatorului. Pentru fiecare cifră există un link către documentul sau setul de date folosit.</p></div></div><div class="source-list" id="national-sources"></div></article>
 </section><section aria-labelledby="tab-voice" class="panel" hidden="" id="voice" role="tabpanel">
 <div class="panel-intro"><div><div class="section-kicker">03 / vocea elevilor</div><h2>Tu spui. Noi ascultăm.</h2><p class="sub">Rezultatele agregate ale formularului de feedback. La 0 răspunsuri, afișăm numărul 0; procentele nu sunt definite.</p></div></div>
 <div class="statusline"><span class="status-dot" id="status-dot"></span><span id="status-text" role="status">Ultima verificare: 14.12.2026 · 0 răspunsuri publicate.</span><button class="outline" id="refresh-survey">↻ Actualizează</button></div>
